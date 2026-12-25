@@ -461,6 +461,21 @@ export function playEvent(ev: GameEvent, fx: FxContext): void {
       r.camera.addShake(Math.max(0, 14 - d / 80));
       break;
     }
+    case 'strata':
+      audio.play(ev.k === 'orbital' ? 'orbital_mark' : 'dust_land', { x: ev.x, y: ev.y });
+      if (ev.p === fx.myId)
+        fx.notify(
+          ev.k === 'orbital'
+            ? '☄ Nalot orbitalny namierzony — zejdź z kręgu!'
+            : '♜ Wieżyczka Tarantula w drodze',
+          ev.k === 'orbital' ? 'warn' : 'good',
+        );
+      break;
+    case 'tshot':
+      if (!throttled('tshot', 110))
+        audio.play('shoot_bolt_rifle', { x: ev.x, y: ev.y, volume: 0.25 });
+      P.burst(ev.x, ev.y, 2, { speed: 90, color: '#ffd070', maxLife: 0.1, additive: true });
+      break;
     case 'allies':
       if (ev.n > 0)
         fx.notify(`Ocaleni Gwardziści (${ev.n}) bronią wraku — po fali pójdą z wami`, 'good');

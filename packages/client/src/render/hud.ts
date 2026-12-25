@@ -63,6 +63,8 @@ export interface HudState {
   crosshairRaw?: { x: number; y: number } | null;
   /** Touch sticks when the touch layout is active; null = PC layout. */
   touch: StickView[] | null;
+  /** Stratagem cooldowns for the desktop panel (null on touch and in PvP). */
+  stratagems?: { orbital: number; turret: number } | null;
   /** Sprint button + weapon wheel state (touch only). */
   touchPad?: TouchPadView | null;
   /** Safe-area insets in CSS px (notches). */
@@ -395,6 +397,7 @@ export class Hud {
     if (L.team) this.team(ctx, s, L.team.top, L.team.cols, L.team.rowH);
     if (s.me) {
       if (!touch) this.weapons(ctx, w, h, s.me);
+      if (s.stratagems) this.stratagemPanel(ctx, h, s.stratagems);
       if (s.me.br && s.me.st === 'alive') this.braced(ctx, w, touch ? h - 24 : h - 122, s.now ?? 0);
     }
     if (L.topBand) {
@@ -950,6 +953,27 @@ export class Hud {
     ctx.fillStyle = ROLE_COLOR[role];
     ctx.fillText(ROLE_SHORT[role], x, y);
     ctx.restore();
+  }
+
+  private stratagemPanel(
+    ctx: CanvasRenderingContext2D,
+    h: number,
+    cd: { orbital: number; turret: number },
+  ): void {
+    ctx.textAlign = 'left';
+    ctx.font = F(700, 11);
+    [
+      ['G', 'NALOT ORBITALNY', cd.orbital] as const,
+      ['T', 'WIEŻA TARANTULA', cd.turret] as const,
+    ].forEach(([key, name, left], i) => {
+      const y = h - 170 + i * 28;
+      this.panel(ctx, 10, y, 186, 24);
+      ctx.fillStyle = left > 0 ? HUD.dim : HUD.gold;
+      ctx.fillText(`[${key}] ${name}`, 18, y + 16);
+      ctx.textAlign = 'right';
+      ctx.fillText(left > 0 ? `${Math.ceil(left)}s` : '✔', 188, y + 16);
+      ctx.textAlign = 'left';
+    });
   }
 
   private weapons(ctx: CanvasRenderingContext2D, w: number, h: number, me: PlayerSnap): void {

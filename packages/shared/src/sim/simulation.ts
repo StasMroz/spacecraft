@@ -9,6 +9,7 @@ import { updateAcid } from './systems/acid.js';
 import { updateAllies } from './systems/allies.js';
 import { updateCrash } from './systems/crash.js';
 import { updatePickups } from './systems/pickups.js';
+import { updateStratagems } from './systems/stratagems.js';
 import { updateMission } from './systems/mission.js';
 import { updatePlayerMovement, updatePlayerStatus } from './systems/players.js';
 import { squadWiped, updateReinforce } from './systems/reinforce.js';
@@ -54,6 +55,7 @@ export function stepWorld(world: World, dt: number = TICK_DT): void {
   updateCrash(world, dt);
   updateEnemies(world, enemyHash, dt);
   updateAllies(world, dt);
+  updateStratagems(world, dt);
 
   rebuildHash(world);
   updateProjectiles(world, enemyHash, dt);
@@ -71,6 +73,13 @@ export function stepWorld(world: World, dt: number = TICK_DT): void {
 
   // One-shot inputs are consumed once per tick.
   for (const p of world.players) {
-    p.input = { ...p.input, slot: 0, reload: false, reinforce: false };
+    p.input = {
+      ...p.input,
+      slot: 0,
+      reload: false,
+      reinforce: false,
+      orbital: false,
+      turret: false,
+    };
   }
 }

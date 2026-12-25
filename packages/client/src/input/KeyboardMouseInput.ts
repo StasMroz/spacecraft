@@ -2,7 +2,8 @@ import type { ActionIntent, ContinuousIntent, InputSource } from './InputSource.
 
 /**
  * Keyboard + mouse: WASD/arrows move, mouse aims, LMB/Space fires, Shift (hold) sprints, RMB (hold) defensive stance,
- * 1-9 / Q E / wheel switch weapons, R reloads, X calls a reinforcement pod.
+ * 1-9 / Q E / wheel switch weapons, R reloads, X calls a reinforcement pod,
+ * G an orbital strike, T a sentry turret.
  */
 export class KeyboardMouseInput implements InputSource {
   readonly kind = 'kbm' as const;
@@ -18,6 +19,8 @@ export class KeyboardMouseInput implements InputSource {
   private latchedReload = false;
   private latchedReinforce = false;
   private latchedCycle = 0;
+  private latchedOrbital = false;
+  private latchedTurret = false;
   private listeners: Array<() => void> = [];
   /** Extra key handlers (e.g. M = mute, F3 = debug). */
   onKey: ((code: string) => void) | null = null;
@@ -39,6 +42,8 @@ export class KeyboardMouseInput implements InputSource {
       if (/^Digit[1-9]$/.test(e.code)) this.latchedSlot = Number(e.code.slice(5));
       if (e.code === 'KeyR') this.latchedReload = true;
       if (e.code === 'KeyX') this.latchedReinforce = true;
+      if (e.code === 'KeyG') this.latchedOrbital = true;
+      if (e.code === 'KeyT') this.latchedTurret = true;
       if (e.code === 'KeyQ') this.latchedCycle = -1;
       if (e.code === 'KeyE') this.latchedCycle = 1;
       if (e.code === 'Space' || e.code === 'Tab') e.preventDefault();
@@ -101,7 +106,11 @@ export class KeyboardMouseInput implements InputSource {
       cycle: this.latchedCycle,
       reload: this.latchedReload,
       reinforce: this.latchedReinforce,
+      orbital: this.latchedOrbital,
+      turret: this.latchedTurret,
     };
+    this.latchedOrbital = false;
+    this.latchedTurret = false;
     this.latchedSlot = 0;
     this.latchedCycle = 0;
     this.latchedReload = false;

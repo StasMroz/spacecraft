@@ -38,6 +38,21 @@ export interface PlayerInput {
    * inputs stay valid (missing = no call).
    */
   reinforce?: boolean;
+  /** One-shot stratagem calls (PvE). */
+  orbital?: boolean;
+  turret?: boolean;
+}
+
+export interface Gear {
+  id: number;
+  kind: 'orbital' | 'turret';
+  owner: number;
+  x: number;
+  y: number;
+  /** Seconds left: orbital until impact; turret lifetime plus its drop delay. */
+  t: number;
+  aim: number;
+  cooldown: number;
 }
 
 export const emptyInput = (): PlayerInput => ({
@@ -103,6 +118,9 @@ export interface Player {
   damageDealt: number;
   /** Survival second this marine died (or null). */
   diedAt: number | null;
+  orbitalCd: number;
+  turretCd: number;
+  stratagems: number;
 }
 
 export interface Enemy {
@@ -318,6 +336,8 @@ export type GameEvent =
   | { e: 'objd'; x: number; y: number }
   /** Relic picked up by marine `p`. */
   | { e: 'relic'; p: number }
+  | { e: 'strata'; k: 'orbital' | 'turret'; x: number; y: number; p: number }
+  | { e: 'tshot'; x: number; y: number }
   | { e: 'win' }
   | { e: 'fail' };
 
@@ -389,6 +409,7 @@ export interface World {
   pickups: Pickup[];
   acid: AcidPool[];
   allies: Ally[];
+  gear: Gear[];
   crash: CrashState | null;
   /** Last wave a crash was rolled for (-1 none). */
   crashWave: number;

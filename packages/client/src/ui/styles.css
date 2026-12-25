@@ -257,7 +257,7 @@ button.primary:hover:not(:disabled) {
   padding: 4px 6px;
   white-space: nowrap;
 }
-.duel-ranking-table th:nth-child(n+3),
+.duel-ranking-table th:nth-child(n + 3),
 .duel-ranking-table td.num {
   text-align: right;
   width: 1%;
@@ -769,6 +769,26 @@ body.touch-mode canvas#game.playing ~ .touch-layer {
 }
 .tb.pressed {
   background: rgba(255, 192, 74, 0.45);
+}
+.strata-buttons {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 72px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  pointer-events: auto;
+}
+.strata-buttons[hidden] {
+  display: none;
+}
+.strata-buttons .tb.main {
+  width: 52px;
+  height: 52px;
+  font-size: 18px;
+}
+.tb.cooling {
+  opacity: 0.45;
 }
 /* Holdable defensive stance: bottom-right corner, below the weapon column (was mid-right and overlapped slots). */
 .guard-btn {

@@ -391,7 +391,17 @@ export class HostSession {
       else {
         // No input this tick: hold aim/trigger, stop moving (client reconciles).
         const p = world.players.find((x) => x.id === m.playerId);
-        if (p) p.input = { ...p.input, mx: 0, my: 0, slot: 0, reload: false, reinforce: false };
+        if (p)
+          p.input = {
+            ...p.input,
+            mx: 0,
+            my: 0,
+            slot: 0,
+            reload: false,
+            reinforce: false,
+            orbital: false,
+            turret: false,
+          };
       }
     }
     stepWorld(world, TICK_DT);

@@ -3,6 +3,7 @@ import type { ReferencedAssetKeys } from './manifest.js';
 
 /** Sounds the client plays for game events / UI (not tied to content data). */
 export const CORE_SOUNDS = [
+  'orbital_mark',
   'player_hurt',
   'player_down',
   'revive',

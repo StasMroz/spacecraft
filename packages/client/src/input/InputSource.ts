@@ -36,6 +36,9 @@ export interface ActionIntent {
   reload: boolean;
   /** Call a drop-pod reinforcement (X / HUD tap). */
   reinforce?: boolean;
+  /** Stratagem calls (G / T or the touch buttons). */
+  orbital?: boolean;
+  turret?: boolean;
 }
 
 export const NO_ACTIONS: ActionIntent = { slot: 0, cycle: 0, reload: false };
@@ -66,6 +69,8 @@ export function mergeActions(list: ActionIntent[]): ActionIntent {
     if (a.cycle) out.cycle = a.cycle;
     if (a.reload) out.reload = true;
     if (a.reinforce) out.reinforce = true;
+    if (a.orbital) out.orbital = true;
+    if (a.turret) out.turret = true;
   }
   return out;
 }

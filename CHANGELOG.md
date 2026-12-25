@@ -1,5 +1,11 @@
 # Changelog
 
+## v51
+
+- Stratagemy w misjach PvE: **Nalot orbitalny** (G / ORBITA) — czerwony krąg ostrzegawczy, po 1,8 s salwa z orbity, cooldown 35 s; rani też marines (ćwierć obrażeń).
+- **Wieżyczka Tarantula** (T / WIEŻA) — spada w kapsule i przez 20 s ostrzeliwuje najbliższych Tyranidów, cooldown 45 s.
+- Cooldowny na przyciskach (telefon) i w panelu HUD (komputer), opis w zasadach gry. W Pojedynku stratagemy są wyłączone. Działają też w rankingowym Oblężeniu, więc nowe wyniki mogą być wyższe niż wcześniejsze.
+
 ## v50
 
 - Kółko broni na telefonie: nazwy łamane na dwie linie — koniec nachodzących etykiet (T. Hammer / Bolt Rifle i reszta, wszystkie 8 zakonów).

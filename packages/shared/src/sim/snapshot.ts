@@ -104,7 +104,14 @@ export type CrashSnap = [number, number, number, number, number];
 /** Wreck wall: [x, y, w, h, kind (0 low, 1 full)]. */
 export type WreckSnap = [number, number, number, number, number];
 
+/** [id, kind (0 orbital, 1 turret), x, y, t, aim] */
+export type GearSnap = [number, number, number, number, number, number];
+/** [playerId, orbital cooldown, turret cooldown] */
+export type CooldownSnap = [number, number, number];
+
 export interface Snapshot {
+  gr?: GearSnap[];
+  cd?: CooldownSnap[];
   tick: number;
   time: number;
   wave: number;
@@ -310,7 +317,23 @@ export function buildSnapshot(world: World, bleedOutTime: number): Snapshot {
     events: world.events,
     mi: missionSnap(world),
     rf: reinforceSnap(world),
+    ...gearFields(world),
   };
+}
+
+function gearFields(world: World): { gr?: GearSnap[]; cd?: CooldownSnap[] } {
+  const gr = world.gear.map((g): GearSnap => [
+    g.id,
+    g.kind === 'orbital' ? 0 : 1,
+    round(g.x),
+    round(g.y),
+    round(Math.max(0, g.t), 1),
+    round(g.aim, 2),
+  ]);
+  const cd = world.players
+    .filter((p) => p.orbitalCd > 0 || p.turretCd > 0)
+    .map((p): CooldownSnap => [p.id, round(p.orbitalCd, 1), round(p.turretCd, 1)]);
+  return { ...(gr.length ? { gr } : {}), ...(cd.length ? { cd } : {}) };
 }
 
 function missionSnap(world: World): MissionSnap {

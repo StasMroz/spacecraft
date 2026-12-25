@@ -551,6 +551,8 @@ function missionFits(s: Snapshot): boolean {
   if (m.rx !== undefined && (!exact(m.rx, 10) || !exact(m.ry!, 10) || !exact(m.rr!, 1)))
     return false;
   if (!exact(s.rf.cd, 10)) return false;
+  for (const g of s.gr ?? []) if (!g.every((v, k) => exact(v, GEAR_SCALES[k]!))) return false;
+  for (const c of s.cd ?? []) if (!c.every((v, k) => exact(v, COOLDOWN_SCALES[k]!))) return false;
   for (const p of s.rf.pods) {
     if (!exact(p[2], 10) || !exact(p[3], 10) || !exact(p[4], 10)) return false;
   }
@@ -633,6 +635,32 @@ function readMission(r: Reader, sym: Symbols): { mi: Snapshot['mi']; rf: Snapsho
   return { mi, rf: { left, cd, pods } };
 }
 
+const GEAR_SCALES = [1, 1, 10, 10, 10, 100];
+const COOLDOWN_SCALES = [1, 10, 10];
+const GEAR_FLAG = 32;
+
+/** Stratagem section: trails the frame, so decoders that predate it simply ignore it. */
+function writeGear(w: Writer, s: Snapshot): void {
+  for (const [rows, scales] of [
+    [s.gr ?? [], GEAR_SCALES],
+    [s.cd ?? [], COOLDOWN_SCALES],
+  ] as const) {
+    w.uv(rows.length);
+    for (const row of rows) scales.forEach((sc, k) => w.sv(fx(row[k]!, sc)));
+  }
+}
+
+function readGear(r: Reader): Pick<Snapshot, 'gr' | 'cd'> {
+  const rows = (scales: number[]) => {
+    const out: number[][] = [];
+    for (let n = r.uv(); n > 0; n--) out.push(scales.map((sc) => r.sv() / sc));
+    return out;
+  };
+  const gr = rows(GEAR_SCALES) as Snapshot['gr'] & object;
+  const cd = rows(COOLDOWN_SCALES) as Snapshot['cd'] & object;
+  return { ...(gr.length ? { gr } : {}), ...(cd.length ? { cd } : {}) };
+}
+
 function defaultMissionSnap(): Snapshot['mi'] {
   return {
     id: 'hive_siege',
@@ -694,7 +722,15 @@ export function createWireCodec(stats?: WireStats): WireCodec {
     w.uv(fx(s.time, 1000));
     w.uv(s.wave);
     const wv = s.wv;
-    w.uv((wv.a ? 1 : 0) | (wv.h ? 2 : 0) | (wv.nx !== undefined ? 4 : 0) | (s.over ? 8 : 0) | 16);
+    const gear = !!(s.gr || s.cd);
+    w.uv(
+      (wv.a ? 1 : 0) |
+        (wv.h ? 2 : 0) |
+        (wv.nx !== undefined ? 4 : 0) |
+        (s.over ? 8 : 0) |
+        16 |
+        (gear ? GEAR_FLAG : 0),
+    );
     w.uv(wv.r);
     w.uv(wv.t);
     if (wv.nx !== undefined) w.uv(fx(wv.nx, 10));
@@ -739,6 +775,7 @@ export function createWireCodec(stats?: WireStats): WireCodec {
     for (const ev of s.events) writeEvent(w, ev, sym, anchors);
     section('events');
     writeMission(w, s, sym);
+    if (gear) writeGear(w, s);
     return w.done();
   }
 
@@ -804,6 +841,7 @@ export function createWireCodec(stats?: WireStats): WireCodec {
       events,
       mi: extra.mi,
       rf: extra.rf,
+      ...(f & GEAR_FLAG ? readGear(r) : {}),
     };
   }
 

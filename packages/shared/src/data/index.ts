@@ -19,6 +19,7 @@ export * from './recoil.js';
 export * from './crash.js';
 export * from './missions.js';
 export * from './reinforce.js';
+export * from './stratagems.js';
 export { WEAPONS, ENEMIES, DIRECTOR, CHAPTERS, CRATE_DROP_FACTOR, MEDKIT_DROP_FACTOR };
 
 /**

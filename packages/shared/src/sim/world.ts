@@ -78,6 +78,7 @@ export function createWorld(
     teamSize: players.length,
     over: false,
     stats: { kills: 0, shots: 0, killsByType: {} },
+    gear: [],
     mission: undefined as never,
     reinforce: initReinforce(players.length),
   };
@@ -150,6 +151,9 @@ export function createPlayer(
     guarding: false,
     damageDealt: 0,
     diedAt: null,
+    orbitalCd: 0,
+    turretCd: 0,
+    stratagems: 0,
   };
 }
 

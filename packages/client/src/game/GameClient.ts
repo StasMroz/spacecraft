@@ -15,6 +15,7 @@ import {
   PLAYER,
   type SprintState,
   snapWalls,
+  findMission,
 } from '@sms/shared';
 import type { AudioEngine } from '../audio/AudioEngine.js';
 import { config } from '../config.js';
@@ -294,6 +295,8 @@ export class GameClient extends Emitter<GameClientEvents> {
         ...(alive && intent.sprint ? { sprint: true } : {}),
         ...(alive && intent.guard ? { guard: true } : {}),
         ...(alive && actions.reinforce ? { reinforce: true } : {}),
+        ...(alive && actions.orbital ? { orbital: true } : {}),
+        ...(alive && actions.turret ? { turret: true } : {}),
       });
       this.lastFire = sent.fire;
       this.lastGuard = sent.guard === true;
@@ -315,6 +318,12 @@ export class GameClient extends Emitter<GameClientEvents> {
         sprintOk,
       );
     }
+  }
+
+  private stratagems(snap: Snapshot): { orbital: number; turret: number } | null {
+    if (findMission(snap.mi.id)?.kind === 'duel') return null;
+    const mine = snap.cd?.find(([id]) => id === this.myId);
+    return { orbital: mine?.[1] ?? 0, turret: mine?.[2] ?? 0 };
   }
 
   private frame(now: number): void {
@@ -412,6 +421,7 @@ export class GameClient extends Emitter<GameClientEvents> {
     const stickSim = mySp
       ? { sprinting: mySp.sprinting, stamina: mySp.stamina, fire: this.lastFire }
       : null;
+    this.input.touch.setStratagems(this.stratagems(latest));
     const hudSnap = {
       ...sample.b,
       players: latest.players,
@@ -430,6 +440,7 @@ export class GameClient extends Emitter<GameClientEvents> {
       ...this.crosshairs(myPos, now),
       touch: this.input.active === 'touch' ? this.input.touch.sticks(stickSim) : null,
       touchPad: this.input.active === 'touch' ? this.input.touch.pad() : null,
+      stratagems: this.input.active === 'touch' ? null : this.stratagems(latest),
       inset: safeAreaInsets(),
       roomCode: this.conn.roomCode,
       mode: this.conn.mode,

@@ -195,6 +195,10 @@ export class TouchInput implements InputSource {
         <button class="tb main" data-act="reinforce" aria-label="Call reinforcements">⬇<span>REINF</span></button>
         ${canFs ? '<button class="tb" data-act="fullscreen" aria-label="Fullscreen">⛶</button>' : ''}
       </div>
+      <div class="strata-buttons">
+        <button class="tb main" data-act="orbital" aria-label="Orbital strike">☄<span>ORBITA</span></button>
+        <button class="tb main" data-act="turret" aria-label="Sentry turret">♜<span>WIEŻA</span></button>
+      </div>
       <button class="tb hold guard-btn" data-act="guard" aria-label="Defensive stance (hold)">▣<span>GUARD</span></button>`;
     host.append(this.layer);
 
@@ -255,11 +259,31 @@ export class TouchInput implements InputSource {
   private button(act: string, b: HTMLButtonElement): void {
     if (act === 'reload') this.latched.reload = true;
     else if (act === 'reinforce') this.latched.reinforce = true;
+    else if (act === 'orbital') this.latched.orbital = true;
+    else if (act === 'turret') this.latched.turret = true;
     else if (act === 'mute') this.opts.onButton?.('mute');
     else if (act === 'menu') this.opts.onButton?.('menu');
     else if (act === 'fullscreen') void toggleFullscreen();
     b.classList.add('pressed');
     setTimeout(() => b.classList.remove('pressed'), 120);
+  }
+
+  /** Cooldown labels on the stratagem buttons; null hides them (PvP). */
+  setStratagems(cd: { orbital: number; turret: number } | null): void {
+    const box = this.layer.querySelector<HTMLElement>('.strata-buttons');
+    if (!box) return;
+    box.hidden = !cd;
+    if (!cd) return;
+    for (const [act, left, name] of [
+      ['orbital', cd.orbital, 'ORBITA'],
+      ['turret', cd.turret, 'WIEŻA'],
+    ] as const) {
+      const b = box.querySelector<HTMLElement>(`[data-act="${act}"]`)!;
+      const label = left > 0 ? `${Math.ceil(left)}s` : name;
+      const span = b.querySelector('span')!;
+      if (span.textContent !== label) span.textContent = label;
+      b.classList.toggle('cooling', left > 0);
+    }
   }
 
   setMuted(muted: boolean): void {

@@ -8,6 +8,7 @@ import {
   muzzlePoint,
   PLAYER,
   ENEMY_FLAG,
+  STRATAGEMS,
   type WallDef,
   type ChapterDef,
   type ContentRegistry,
@@ -443,6 +444,7 @@ export class Renderer {
     this.drawWalls(layers.low);
     this.drawPickups(f);
     this.drawCorpses();
+    this.drawGear(f);
     this.drawEnemies(f);
     this.drawAllies(f);
     this.drawPlayers(f);
@@ -876,6 +878,71 @@ export class Renderer {
     ctx.fillStyle = '#1a1e14';
     ctx.fillRect(8.4, -2, 2, 4);
     ctx.restore();
+  }
+
+  private drawGear(f: RenderFrame): void {
+    const { ctx } = this;
+    for (const [, kind, x, y, t, aim] of f.b.gr ?? []) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (kind === 0) this.drawOrbitalMarker(t);
+      else this.drawTurret(t, aim);
+      ctx.restore();
+    }
+  }
+
+  private drawOrbitalMarker(t: number): void {
+    const { ctx } = this;
+    const { blast, delay } = STRATAGEMS.orbital;
+    const near = 1 - Math.min(1, t / delay);
+    const pulse = 0.5 + 0.5 * Math.sin(this.time * (8 + near * 22));
+    ctx.fillStyle = `rgba(255,40,20,${0.1 + 0.16 * near})`;
+    ctx.strokeStyle = `rgba(255,70,40,${0.6 + 0.4 * pulse})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, blast.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.setLineDash([14, 10]);
+    ctx.beginPath();
+    ctx.arc(0, 0, blast.radius * (1 - near * 0.85), 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = `rgba(255,90,60,${0.35 + 0.4 * pulse})`;
+    ctx.fillRect(-2 - near * 4, -900, 4 + near * 8, 900);
+  }
+
+  private drawTurret(t: number, aim: number): void {
+    const { ctx } = this;
+    const { life } = STRATAGEMS.turret;
+    const falling = Math.max(0, t - life);
+    this.drawShadow(0, 0, 18);
+    ctx.translate(0, -falling * 420);
+    ctx.fillStyle = '#2b2f26';
+    ctx.strokeStyle = '#c8a24a';
+    ctx.lineWidth = 2;
+    for (const leg of [0, 1, 2]) {
+      ctx.save();
+      ctx.rotate((leg * Math.PI * 2) / 3 + Math.PI / 6);
+      ctx.fillRect(8, -3, 14, 6);
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.rotate(aim);
+    ctx.fillStyle = '#6b7064';
+    ctx.fillRect(4, -7, 22, 4);
+    ctx.fillRect(4, 3, 22, 4);
+    ctx.fillStyle = '#8a1a12';
+    ctx.fillRect(-9, -8, 16, 16);
+    ctx.rotate(-aim);
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(-16, 22, 32, 4);
+    ctx.fillStyle = '#e0b850';
+    ctx.fillRect(-16, 22, 32 * Math.min(1, t / life), 4);
   }
 
   private drawAllies(f: RenderFrame): void {

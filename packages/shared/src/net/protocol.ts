@@ -94,7 +94,9 @@ export function isClientMessage(m: unknown): m is ClientMessage {
       // optional sprint bit (v5-compatible: older clients just never send it)
       (i.sprint === undefined || typeof i.sprint === 'boolean') &&
       (i.guard === undefined || typeof i.guard === 'boolean') &&
-      (i.reinforce === undefined || typeof i.reinforce === 'boolean')
+      (i.reinforce === undefined || typeof i.reinforce === 'boolean') &&
+      (i.orbital === undefined || typeof i.orbital === 'boolean') &&
+      (i.turret === undefined || typeof i.turret === 'boolean')
     );
   }
   if (t === 'join') {

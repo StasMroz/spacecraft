@@ -17,6 +17,7 @@ import {
   MISSIONS,
   REINFORCE,
   reinforceBudget,
+  STRATAGEMS,
 } from '@sms/shared';
 import { boardFor } from '../devPreview.js';
 import { escapeHtml as esc } from '../ui/format.js';
@@ -89,7 +90,7 @@ export function rulesHtml(c: ContentRegistry): string {
   <p class="muted">Wersja v${GAME_VERSION}</p>
 </header>
 <nav class="toc">
-  <a href="#cel">Cel</a><a href="#misje">Misje</a><a href="#posilki">Posiłki</a><a href="#sterowanie">Sterowanie</a><a href="#sprint">Sprint</a><a href="#tryby">Tryby</a><a href="#multi">Multiplayer</a><a href="#glos">Czat głosowy</a><a href="#bron">Broń</a><a href="#odrzut">Odrzut</a><a href="#pancerz">Pancerz</a><a href="#postawa">Postawa obronna</a><a href="#wrogowie">Tyranidzi</a><a href="#punkty">Punkty</a><a href="#rady">Rady</a><a href="#kompendium">Kompendium</a>
+  <a href="#cel">Cel</a><a href="#misje">Misje</a><a href="#stratagemy">Stratagemy</a><a href="#posilki">Posiłki</a><a href="#sterowanie">Sterowanie</a><a href="#sprint">Sprint</a><a href="#tryby">Tryby</a><a href="#multi">Multiplayer</a><a href="#glos">Czat głosowy</a><a href="#bron">Broń</a><a href="#odrzut">Odrzut</a><a href="#pancerz">Pancerz</a><a href="#postawa">Postawa obronna</a><a href="#wrogowie">Tyranidzi</a><a href="#punkty">Punkty</a><a href="#rady">Rady</a><a href="#kompendium">Kompendium</a>
 </nav>
 <section id="cel"><h2>Cel gry</h2>
   <p>Jesteś Space Marine broniącym zrujnowanej iglicy ula. Tyranidzi atakują <b>falami</b> z wyłomów w ścianach i szybów w podłodze. Następna fala rusza dopiero, gdy zginie cała poprzednia (po ${d.waves.breather} s przerwy). Każda fala jest większa, a potwory mają więcej życia. Co ${d.bosses.everyWave}. fala od ${d.bosses.firstWave}. prowadzi boss — <b>${esc(boss)}</b>.${d.support ? ` Od fali ${d.support.firstWave}. co ${d.support.everyWave}. falę dołącza boss wsparcia — <b>${esc(c.enemy(d.support.enemy).name)}</b>.` : ''}</p>
@@ -109,6 +110,11 @@ ${MISSIONS.map((m) => {
   </ul>
   <p>Strefa ekstrakcji otwiera się w swoim czasie (albo po zniszczeniu celów). Wszyscy żywi marine muszą stać w strefie ${MISSIONS.find((m) => m.extractHold)?.extractHold ?? 5} s. Jeśli relikwię trzeba donieść, nosiciel też musi być w strefie. Po upływie limitu czasu misja przegrana — chyba że oddział już stoi w otwartej strefie (ostatnia szansa dokończyć ekstrakcję).</p>
 </section>
+<section id="stratagemy"><h2>Stratagemy</h2>
+  <p>Tylko PvE (w Pojedynku są wyłączone). <b>G</b> / <b>ORBITA</b> — nalot orbitalny ${STRATAGEMS.orbital.throwRange} px przed celownikiem: po ${STRATAGEMS.orbital.delay} s spada salwa, cooldown ${STRATAGEMS.orbital.cooldown} s. Rani też marines (ćwierć obrażeń).</p>
+  <p><b>T</b> / <b>WIEŻA</b> — wieżyczka Tarantula ląduje w kapsule i przez ${STRATAGEMS.turret.life} s ostrzeliwuje najbliższych Tyranidów, cooldown ${STRATAGEMS.turret.cooldown} s.</p>
+</section>
+
 <section id="posilki"><h2>Posiłki (zrzut kapsuły)</h2>
   <p>Oddział ma wspólną pulę żyć: <b>${reinforceBudget(1)}</b> w pojedynkę, plus ${REINFORCE.budgetPerExtra} za każdego dodatkowego brata (np. ${reinforceBudget(3)} przy trzech marine). To nie jest zaopatrzenie — posiłki działają także w misjach, w których cień w warpie tłumi skrzynie z bronią.</p>
   <p>Poległy marine wraca w <b>drop-podzie</b>. Żywy brat wzywa go klawiszem <b>X</b> albo przyciskiem <b>REINF</b> (kapsuła ląduje przed jego celownikiem, do ${REINFORCE.throwRange} px). W solo — albo gdy nikt nie został na nogach — zrzut leci automatycznie po cooldownie, dopóki pula &gt; 0. Lądowanie zadaje ${REINFORCE.impactDamage} obrażeń Tyranidom w promieniu ${REINFORCE.impactRadius} px (marines są bezpieczni). Po wyjściu z kapsuły marine ma ${REINFORCE.invulnS} s nietykalności i pełne życie.</p>

@@ -1598,6 +1598,23 @@ const TYRANIDS: Recipe[] = [
     post: NID_POST,
   },
   {
+    key: 'orbital_mark',
+    description: 'Orbital strike beacon: three rising pings and a falling lance whistle',
+    bus: 'weapons',
+    volume: 0.6,
+    maxVoices: 2,
+    priority: 9,
+    variants: 1,
+    layers: [
+      { kind: 'tone', wave: 'sine', freq: 880, env: e(0.12), gain: 0.5 },
+      { kind: 'tone', wave: 'sine', freq: 1175, env: e(0.12), gain: 0.5, at: 0.22 },
+      { kind: 'tone', wave: 'sine', freq: 1568, env: e(0.16), gain: 0.55, at: 0.44 },
+      { kind: 'tone', wave: 'saw', freq: [2600, 180], env: e(0.5, 0.6), gain: 0.22, at: 0.6 },
+      sub(90, 30, 0.4, 0.8, 1.65),
+    ],
+    post: NID_POST,
+  },
+  {
     key: 'nid_spit',
     description: 'Fleshborer / deathspitter: wet retch, borer beetles buzzing out',
     bus: 'enemies',
