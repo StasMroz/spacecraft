@@ -155,6 +155,85 @@ const WEAPON_POST = {
 
 // ---------------------------------------------------------------- weapons
 
+const swish = (freq: Range, d: number, gain = 0.8, at = 0, q = 2.2): Layer => ({
+  kind: 'noise',
+  color: 'pink',
+  filter: { type: 'bp', freq, q },
+  env: { a: d * 0.35, d },
+  sweepTime: d,
+  gain,
+  at,
+});
+
+const MELEE: Recipe[] = [
+  {
+    key: 'swing_hammer',
+    description: 'Thunder hammer: heavy swing, disruption-field slam',
+    bus: 'weapons',
+    volume: 0.62,
+    maxVoices: 4,
+    priority: 6,
+    variants: 3,
+    layers: [
+      swish([260, 900], 0.16, 0.9, 0, 1.4),
+      sub(90, 30, 0.3, 1.3, 0.14),
+      crack(0.012, 0.8, 1600, 0.14),
+      crackle(0.22, [260, 60], 0.45, 0.15),
+      clank(210, 0.22, 0.3, 0.15),
+    ],
+    post: WEAPON_POST,
+  },
+  {
+    key: 'swing_blade',
+    description: 'Power blade: fast energised whoosh with a bright edge',
+    bus: 'weapons',
+    volume: 0.5,
+    maxVoices: 5,
+    priority: 6,
+    variants: 4,
+    vary: { pitch: 0.1 },
+    layers: [
+      swish([1200, 5200], 0.12, 0.9),
+      crackle(0.14, [320, 90], 0.3, 0.02, 2800),
+      clank(2400, 0.14, 0.12, 0.07),
+    ],
+    post: WEAPON_POST,
+  },
+  {
+    key: 'swing_axe',
+    description: 'Frost axe: broad chop and a bone-deep bite',
+    bus: 'weapons',
+    volume: 0.56,
+    maxVoices: 4,
+    priority: 6,
+    variants: 3,
+    layers: [
+      swish([500, 2200], 0.14, 0.9, 0, 1.6),
+      sub(130, 45, 0.18, 0.9, 0.1),
+      crack(0.009, 0.7, 2400, 0.1),
+      clank(640, 0.16, 0.24, 0.11),
+    ],
+    post: WEAPON_POST,
+  },
+  {
+    key: 'swing_claws',
+    description: 'Lightning claws: three rapid rending slashes',
+    bus: 'weapons',
+    volume: 0.46,
+    maxVoices: 5,
+    priority: 6,
+    variants: 4,
+    vary: { pitch: 0.14 },
+    layers: [
+      swish([2400, 6400], 0.05, 0.85),
+      swish([2000, 5600], 0.05, 0.75, 0.045),
+      swish([2800, 7000], 0.05, 0.65, 0.09),
+      crackle(0.14, [420, 120], 0.28, 0, 3200),
+    ],
+    post: WEAPON_POST,
+  },
+];
+
 const WEAPONS: Recipe[] = [
   {
     key: 'shoot_bolt_rifle',
@@ -1450,6 +1529,75 @@ const TYRANIDS: Recipe[] = [
     post: { conv: { ...VAULT, mix: 0.15 } },
   },
   {
+    key: 'tyrant_roar',
+    description: 'Hive Tyrant: psychic bellow over a sub-bass chest',
+    bus: 'enemies',
+    volume: 0.85,
+    maxVoices: 2,
+    priority: 9,
+    variants: 2,
+    duck: 0.4,
+    layers: [
+      beast([48, 74, 66, 40], ['u', 'a', 'o', 'u'], 0.8, 0.6, 1, 0, 0.8, { voices: 6 }),
+      beast([230, 310, 180], ['i', 'e', 'a'], 0.55, 0.9, 0.35, 0.1, 0.6, { rasp: 0.6 }),
+      {
+        kind: 'tone',
+        wave: 'sine',
+        freq: [30, 38, 32],
+        env: { a: 0.1, h: 0.7, d: 0.7 },
+        gain: 0.5,
+      },
+    ],
+    post: { grit: 0.3, asym: 2.2, comp: { threshold: -16, ratio: 4, makeup: 3 }, conv: ABYSS },
+  },
+  {
+    key: 'impaler_shot',
+    description: 'Hive Guard impaler cannon: muscular snap and a whistling bone dart',
+    bus: 'enemies',
+    volume: 0.62,
+    maxVoices: 4,
+    priority: 6,
+    variants: 3,
+    layers: [
+      crack(0.01, 0.9, 2000),
+      sub(150, 46, 0.16, 1),
+      squelch(0.1, 0.4),
+      swish([3800, 1400], 0.26, 0.45, 0.03, 6),
+    ],
+    post: NID_POST,
+  },
+  {
+    key: 'warp_blast',
+    description: 'Zoanthrope / Tyrant warp blast: rising psychic whine and a dull detonation',
+    bus: 'enemies',
+    volume: 0.62,
+    maxVoices: 3,
+    priority: 7,
+    variants: 3,
+    layers: [
+      { kind: 'tone', wave: 'saw', freq: [180, 920], env: e(0.22, 0.14), gain: 0.35 },
+      { kind: 'tone', wave: 'sine', freq: [1240, 310], env: e(0.3, 0.02), gain: 0.35, at: 0.14 },
+      sub(120, 34, 0.3, 1, 0.14),
+      crackle(0.3, [240, 40], 0.3, 0.14),
+    ],
+    post: { ...NID_POST, conv: NAVE },
+  },
+  {
+    key: 'lictor_shriek',
+    description: 'Lictor bursting from hiding: thin shriek and tearing plates',
+    bus: 'enemies',
+    volume: 0.7,
+    maxVoices: 2,
+    priority: 8,
+    variants: 3,
+    layers: [
+      gaunt([620, 980, 540], ['i', 'e'], 0.34, 0.9, 0, { rasp: 0.7, voices: 2 }),
+      swish([1500, 5200], 0.14, 0.7, 0.05),
+      ...crunch(0.2, 0.6, 0, 1.2),
+    ],
+    post: NID_POST,
+  },
+  {
     key: 'nid_spit',
     description: 'Fleshborer / deathspitter: wet retch, borer beetles buzzing out',
     bus: 'enemies',
@@ -1893,4 +2041,4 @@ const TYRANIDS: Recipe[] = [
   },
 ];
 
-export const RECIPES: Recipe[] = [...WEAPONS, ...TYRANIDS];
+export const RECIPES: Recipe[] = [...MELEE, ...WEAPONS, ...TYRANIDS];

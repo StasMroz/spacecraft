@@ -522,7 +522,7 @@ export const WEAPONS: WeaponDef[] = [
     unlockAtWave: 2,
     crateWeight: 5,
     chapter: 'ultramarines',
-    sfx: { fire: 'shoot_bolt_rifle', reload: 'reload_bolter' },
+    sfx: { fire: 'swing_blade', reload: 'reload_bolter' },
     sprites: { icon: 'icon_power_sword', pickup: 'crate_power_sword', held: 'held_power_sword' },
   },
   {
@@ -564,7 +564,7 @@ export const WEAPONS: WeaponDef[] = [
     unlockAtWave: 2,
     crateWeight: 5,
     chapter: 'blood_angels',
-    sfx: { fire: 'shoot_bolt_rifle', reload: 'reload_bolter' },
+    sfx: { fire: 'swing_blade', reload: 'reload_bolter' },
     sprites: {
       icon: 'icon_encarmine_blade',
       pickup: 'crate_encarmine_blade',
@@ -610,7 +610,7 @@ export const WEAPONS: WeaponDef[] = [
     unlockAtWave: 2,
     crateWeight: 5,
     chapter: 'dark_angels',
-    sfx: { fire: 'shoot_bolt_rifle', reload: 'reload_bolter' },
+    sfx: { fire: 'swing_blade', reload: 'reload_bolter' },
     sprites: {
       icon: 'icon_heavenfall_blade',
       pickup: 'crate_heavenfall_blade',
@@ -657,7 +657,7 @@ export const WEAPONS: WeaponDef[] = [
     unlockAtWave: 2,
     crateWeight: 5,
     chapter: 'imperial_fists',
-    sfx: { fire: 'shoot_melta', reload: 'reload_bolter' },
+    sfx: { fire: 'swing_hammer', reload: 'reload_bolter' },
     sprites: {
       icon: 'icon_thunder_hammer',
       pickup: 'crate_thunder_hammer',
@@ -703,7 +703,7 @@ export const WEAPONS: WeaponDef[] = [
     unlockAtWave: 2,
     crateWeight: 5,
     chapter: 'space_wolves',
-    sfx: { fire: 'shoot_bolt_rifle', reload: 'reload_bolter' },
+    sfx: { fire: 'swing_axe', reload: 'reload_bolter' },
     sprites: { icon: 'icon_frost_axe', pickup: 'crate_frost_axe', held: 'held_frost_axe' },
   },
   {
@@ -746,7 +746,7 @@ export const WEAPONS: WeaponDef[] = [
     unlockAtWave: 2,
     crateWeight: 5,
     chapter: 'salamanders',
-    sfx: { fire: 'shoot_melta', reload: 'reload_bolter' },
+    sfx: { fire: 'swing_hammer', reload: 'reload_bolter' },
     sprites: { icon: 'icon_forge_hammer', pickup: 'crate_forge_hammer', held: 'held_forge_hammer' },
   },
   {
@@ -788,7 +788,7 @@ export const WEAPONS: WeaponDef[] = [
     unlockAtWave: 2,
     crateWeight: 5,
     chapter: 'white_scars',
-    sfx: { fire: 'shoot_bolt_rifle', reload: 'reload_bolter' },
+    sfx: { fire: 'swing_blade', reload: 'reload_bolter' },
     sprites: { icon: 'icon_power_glaive', pickup: 'crate_power_glaive', held: 'held_power_glaive' },
   },
   {
@@ -830,7 +830,7 @@ export const WEAPONS: WeaponDef[] = [
     unlockAtWave: 2,
     crateWeight: 5,
     chapter: 'raven_guard',
-    sfx: { fire: 'shoot_bolt_rifle', reload: 'reload_bolter' },
+    sfx: { fire: 'swing_claws', reload: 'reload_bolter' },
     sprites: {
       icon: 'icon_lightning_claws',
       pickup: 'crate_lightning_claws',

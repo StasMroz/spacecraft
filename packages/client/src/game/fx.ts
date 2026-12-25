@@ -429,7 +429,11 @@ export function playEvent(ev: GameEvent, fx: FxContext): void {
     }
     case 'spit': {
       const def = ev.t ? content.enemies.get(ev.t) : undefined;
-      audio.play(def?.sfx.attack ?? 'nid_spit', { x: ev.x, y: ev.y, volume: 0.55 });
+      audio.play(def?.sfx.shot ?? def?.sfx.attack ?? 'nid_spit', {
+        x: ev.x,
+        y: ev.y,
+        volume: 0.55,
+      });
       P.burst(ev.x, ev.y, 5, {
         speed: 90,
         color: ev.t === 'termagant' ? '#c08040' : '#9cff3a',

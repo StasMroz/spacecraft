@@ -410,7 +410,7 @@ export const ENEMIES: EnemyDef[] = [
     points: 18,
     medkitDropChance: medkit(0.12),
     sprite: 'enemy_hive_guard',
-    sfx: { death: 'nid_die_big', attack: 'nid_spit', roar: 'nid_shriek' },
+    sfx: { death: 'nid_die_big', shot: 'impaler_shot', roar: 'nid_shriek' },
     decal: 'blood',
   },
   {
@@ -450,7 +450,7 @@ export const ENEMIES: EnemyDef[] = [
     points: 16,
     medkitDropChance: medkit(0.1),
     sprite: 'enemy_zoanthrope',
-    sfx: { death: 'nid_die_mid', attack: 'nid_spit', roar: 'nid_shriek', aura: 'synapse_drone' },
+    sfx: { death: 'nid_die_mid', shot: 'warp_blast', roar: 'nid_shriek', aura: 'synapse_drone' },
     decal: 'blood',
   },
   {
@@ -477,7 +477,7 @@ export const ENEMIES: EnemyDef[] = [
     sfx: {
       death: 'nid_die_mid',
       attack: 'nid_slash',
-      roar: 'nid_emerge',
+      roar: 'lictor_shriek',
       move: 'ravener_burrow',
       moveEvery: 0.45,
     },
@@ -557,8 +557,9 @@ export const ENEMIES: EnemyDef[] = [
     sfx: {
       death: 'nid_die_huge',
       attack: 'nid_crush',
-      roar: 'carnifex_roar',
-      windup: 'carnifex_roar',
+      shot: 'warp_blast',
+      roar: 'tyrant_roar',
+      windup: 'tyrant_roar',
       leap: 'carnifex_charge',
       step: 'carnifex_step',
       stepEvery: 48,

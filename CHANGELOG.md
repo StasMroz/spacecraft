@@ -1,5 +1,11 @@
 # Changelog
 
+## v50
+
+- Kółko broni na telefonie: nazwy łamane na dwie linie — koniec nachodzących etykiet (T. Hammer / Bolt Rifle i reszta, wszystkie 8 zakonów).
+- Broń wręcz brzmi jak broń wręcz: osobne proceduralne dźwięki młotów, ostrzy, topora i pazurów (wcześniej grały bolter albo melta i błyskała lufa). Ciężkie zamachy trzęsą ekranem.
+- Nowi wrogowie mają własne głosy: ryk Hive Tyranta, działo Impaler Hive Guarda, Warp Blast (Zoanthrope i Tyrant) oraz wrzask Lictora.
+
 ## v49
 
 - Menu: zwijana sekcja RANKING 1v1 (ładowana leniwie przy otwarciu). Wiersze: pozycja, nick, rating, W–L. Pusty stan: „brak meczów 1v1 — zagraj pojedynek, żeby trafić do rankingu”. Błąd odczytu ma krótki komunikat; `fetchDuelRanking()` przy 403/braku konfiguracji zwraca `[]` (pusty stan), a rzut byłby złapany osobno. Podpowiedź pojedynku: „2 graczy = 1v1 (ranking), 4 = 2v2, pierwszy do N zabójstw”.

@@ -277,6 +277,10 @@ export interface WeaponVisual {
   casing: boolean;
 }
 
+function swingVisual(shake: number): WeaponVisual {
+  return { muzzle: 0, muzzleColor: '#9fe8ff', recoil: 0, shake, casing: false };
+}
+
 export const WEAPON_VISUALS: Record<string, WeaponVisual> = {
   bolt_rifle: { muzzle: 1.15, muzzleColor: '#ffd070', recoil: 3, shake: 0.9, casing: true },
   heavy_bolter: { muzzle: 1.45, muzzleColor: '#ffc060', recoil: 4, shake: 1.8, casing: true },
@@ -291,6 +295,14 @@ export const WEAPON_VISUALS: Record<string, WeaponVisual> = {
   plasma_pistol: { muzzle: 1.25, muzzleColor: '#8ec8ff', recoil: 3, shake: 1.6, casing: false },
   bolt_carbine: { muzzle: 0.95, muzzleColor: '#ffb070', recoil: 2.2, shake: 0.7, casing: true },
   stalker_bolter: { muzzle: 0.85, muzzleColor: '#d0d4e0', recoil: 4, shake: 1.2, casing: true },
+  power_sword: swingVisual(0.8),
+  encarmine_blade: swingVisual(0.8),
+  heavenfall_blade: swingVisual(1.2),
+  power_glaive: swingVisual(0.9),
+  thunder_hammer: swingVisual(3),
+  forge_hammer: swingVisual(3),
+  frost_axe: swingVisual(1.8),
+  lightning_claws: swingVisual(0.6),
 };
 
 export const DEFAULT_WEAPON_VISUAL: WeaponVisual = {

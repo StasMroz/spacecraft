@@ -1136,8 +1136,8 @@ export class Hud {
         ctx.strokeStyle = hot || active ? HUD.gold : 'rgba(176,138,62,0.55)';
         ctx.lineWidth = hot || active ? 2 : 1;
         ctx.stroke();
-        const ix = cx + Math.cos(mid) * (R * 0.62);
-        const iy = cy + Math.sin(mid) * (R * 0.62);
+        const ix = cx + Math.cos(mid) * (R * 0.66);
+        const iy = cy + Math.sin(mid) * (R * 0.66);
         ctx.globalAlpha = owned ? 1 : 0.4;
         if (!this.assets.draw(ctx, def.sprites.icon, 0, ix, iy - 4)) {
           ctx.fillStyle = '#ccc';
@@ -1151,7 +1151,7 @@ export class Hud {
           : def.unlockAtWave
             ? `W${def.unlockAtWave}`
             : 'CRATE';
-        ctx.fillText(tag, ix, iy + 16);
+        tag.split(' ').forEach((line, k) => ctx.fillText(line, ix, iy + 13 + k * 9));
         ctx.globalAlpha = 1;
       }
       // hole over the handle

@@ -325,6 +325,8 @@ export interface EnemyDef {
   sfx: {
     death: string;
     attack?: string;
+    /** Ranged attack cue; falls back to `attack`. */
+    shot?: string;
     /** Emerge / boss roar. */
     roar?: string;
     /** Charge wind-up cue (played when the leap / charge telegraph starts). */
